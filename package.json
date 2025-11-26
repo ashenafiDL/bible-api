@@ -11,6 +11,7 @@
 		"test:ci": "bun run check-format && bun run lint"
 	},
 	"dependencies": {
+		"@elysiajs/openapi": "^1.4.11",
 		"elysia": "latest"
 	},
 	"devDependencies": {
