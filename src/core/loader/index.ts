@@ -1,12 +1,24 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+
+export interface Verse {
+	verse: number;
+	text: string;
+}
+
+export interface Chapter {
+	chapter: number;
+	verses: Verse[];
+}
+
+export interface Book {
+	name: string;
+	chapters: Chapter[];
+}
 
 export interface Bible {
 	translation: string;
-	books: {
-		name: string;
-		chapters: { chapter: number; verses: { verse: number; text: string }[] }[];
-	}[];
+	books: Book[];
 }
 
 export interface BibleSources {

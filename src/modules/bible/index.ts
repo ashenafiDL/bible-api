@@ -1,46 +1,50 @@
-import { Elysia, t } from "elysia";
+import { Elysia } from "elysia";
 import { loadBibleData } from "../../core/loader";
+import { BibleModel } from "./model";
+import { getVersesByRange, listBooks, listTranslations } from "./service";
 
 const sources = loadBibleData();
 
 export const bibleModule = new Elysia({ prefix: "/bible" })
 	.state(sources)
 	// Get all translations
-	.get("/translations", ({ store }) => {
-		const translations = Object.keys(store);
-		return {
-			translations: translations.map((key: string) => ({
-				id: key,
-				translation: store[key].translation,
-			})),
-			count: translations.length,
-		};
+	.get("/translations", ({ store }) => listTranslations(store), {
+		response: {
+			200: BibleModel.TranslationListResponse,
+		},
 	})
+
 	// Get list of book names in a translation
 	.get(
 		"/:translation/books",
-		({ store, params }) => {
-			const translation = store[params.translation];
-			if (!translation) {
-				return {
-					message: "Translation not found",
-					error: true,
-				};
-			}
-
-			return {
-				id: params.translation,
-				translation: translation.translation,
-				books: translation.books.map((book) => ({
-					name: book.name,
-					chapters: book.chapters.length,
-				})),
-				count: translation.books.length,
-			};
-		},
+		({ store, params }) => listBooks(store, params.translation),
 		{
-			params: t.Object({
-				translation: t.String(),
+			params: BibleModel.TranslationParam,
+			response: {
+				200: BibleModel.BookListResponse,
+				404: BibleModel.NotFound,
+			},
+		},
+	)
+
+	// Get verses from a specific chapter in a book
+	.get(
+		"/:translation/:book/:chapter/verses",
+		({ store, params, query }) =>
+			getVersesByRange(store, {
+				translation: params.translation,
+				book: params.book,
+				chapter: params.chapter,
+				start: query.start,
+				end: query.end,
 			}),
+		{
+			params: BibleModel.BooksParam,
+			query: BibleModel.VerseRangeQuery,
+			response: {
+				200: BibleModel.VerseRangeResponse,
+				400: BibleModel.InvalidRange,
+				404: BibleModel.NotFound,
+			},
 		},
 	);
