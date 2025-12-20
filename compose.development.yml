@@ -1,0 +1,17 @@
+services:
+
+  bible-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bible-api-dev
+    restart: unless-stopped
+
+    ports:
+      - "3000:3000"
+
+    environment:
+      - PORT=3000
+
+    volumes:
+      - ./data:/app/data:ro

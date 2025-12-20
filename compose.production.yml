@@ -1,15 +1,15 @@
 services:
 
   bible-api:
-    image: ashenafidl/bible-api:1.0.0
+    image: ashenafidl/bible-api:latest
     container_name: bible-api
     restart: unless-stopped
 
     ports:
-      - "3000:3000"
+      - "4444:4444"
 
     environment:
-      - PORT=3000
+      - PORT=4444
 
     volumes:
-      - ./data:/data:ro
+      - ./data:/app/data:ro
