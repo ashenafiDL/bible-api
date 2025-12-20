@@ -1,0 +1,15 @@
+services:
+
+  bible-api:
+    image: ashenafidl/bible-api:1.0.0
+    container_name: bible-api
+    restart: unless-stopped
+
+    ports:
+      - "3000:3000"
+
+    environment:
+      - PORT=3000
+
+    volumes:
+      - ./data:/data:ro
