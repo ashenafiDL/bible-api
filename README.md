@@ -1,15 +1,49 @@
-# Elysia with Bun runtime
+# Bible API
+
+A fast, type-safe Bible API built with [ElysiaJS](https://elysiajs.com) and [Bun](https://bun.sh).
+
+## Features
+
+- 📦 Self-hostable via Docker (no build required)
+- 📁 Bring-your-own data: load Bible translations from JSON files
+
 
 ## Getting Started
-To get started with this template, simply paste this command into your terminal:
+
+### Prerequisites
+
+- [Bun](https://bun.sh) runtime installed.
+
+### Installation
+
+Clone the repository and install dependencies:
+
 ```bash
-bun create elysia ./elysia-example
+git clone https://github.com/ashenafiDL/bible-api
+cd bible-api
+bun install
 ```
 
-## Development
-To start the development server run:
+### Running the App
+
+Start the development server:
+
 ```bash
 bun run dev
 ```
 
-Open http://localhost:3000/ with your browser to see the result.
+The server will start at `http://localhost:4444`.
+
+## API Documentation
+
+Interactive API documentation (Swagger UI) is available at:
+
+```
+http://localhost:4444/swagger
+```
+
+## Technologies
+
+- [ElysiaJS](https://elysiajs.com)
+- [Bun](https://bun.sh)
+- [Biome](https://biomejs.dev)
